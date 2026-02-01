@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #6366f1;
+  --color-brand-secondary: #a855f7;
+  --color-surface-base: #f1f5f9;
+  --color-surface-card: #ffffff;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-surface-base: #020617;
+    --color-surface-card: #0f172a;
+    --color-text-main: #f1f5f9;
+    --color-text-muted: #94a3b8;
+  }
+}
+
+/* Farok, I added these explicit fallbacks here. 
+           If the v4 engine fails to parse for any reason, 
+           the dashboard remains functional and visible.
+        */
+body {
+  background-color: #f1f5f9;
+  background-color: var(--color-surface-base);
+  color: #0f172a;
+  color: var(--color-text-main);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  margin: 0;
+}
+
+.glass-card {
+  background-color: white;
+  background-color: var(--color-surface-card);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+.balance-gradient {
+  background: #6366f1; /* Fallback Solid Color */
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  background: linear-gradient(
+    135deg,
+    var(--color-brand-primary),
+    var(--color-brand-secondary)
+  );
+  color: white !important; /* Force white text on the gradient card */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
